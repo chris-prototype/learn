@@ -6,4 +6,7 @@ cirq
 torch
 pydantic
 pytest
+langgraph
+langgraph-checkpoint-sqlite
+langsmith
 
