@@ -1,12 +1,11 @@
-numpy
 httpx
 fastapi
 uvicorn
-cirq
-torch
 pydantic
 pytest
 langgraph
 langgraph-checkpoint-sqlite
 langsmith
-
+openai-agents
+mcp
+openai

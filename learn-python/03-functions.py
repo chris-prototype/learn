@@ -32,8 +32,16 @@ def function1():
   print(f(2))
 function1()
 
+# a splat argument packs mutliple positional arguments to a tuple
+def github_server(*tools: str) -> tuple[str, ...]:
+  return tools
+
+github_server("tool1", "tool2", "tool3")
+
+
 # a variadic function accepts a variable number of arguments
 # positional arguments (1, 2) must come before keyword arguments {'y':4,'x':3} in the function call
+# * packs to a tuple and ** packs to a dict
 def f(*args, **kwargs):
     print(args)
     print(kwargs)

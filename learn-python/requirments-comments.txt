@@ -1,0 +1,11 @@
+# Comments
+openai-agents installs both openai and mcp
+openai-agents
+  mcp
+  openai
+
+
+# Additional packages
+cirq
+torch
+numpy
