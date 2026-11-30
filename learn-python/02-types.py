@@ -8,6 +8,12 @@ from collections.abc import Iterable
 # types - common
 #
 
+# None is the only value of type NoneType
+# When using type hints None is short for NoneType
+test:None = None
+test = 1
+
+
 # an integer - <class 'int'>
 # both are integers
 i1 = 4
