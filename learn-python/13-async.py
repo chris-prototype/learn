@@ -1,20 +1,21 @@
 import asyncio
 import httpx
 
-# with async, root is now a coroutine, a function that can pause itself
-# after calling root() a coroutine object is returned from root()
-async def root():
+
+print('start ...')
+# with async, sleeper is now a coroutine, a function that can pause itself
+# after calling sleeper() a coroutine object is returned from sleeper()
+async def sleeper():
     # await only works inside an async function
-    # while sleeping/paused other coroutines can run
+    # while paused other coroutines can run
     await asyncio.sleep(2)
-    return {"status": 200}
+    return "sleeper complete"
 
-print('waiting ...')
 
-# program will wait for result here
+print('waiting on sleeper ...')
 # the coroutine object requires a runner; in this case asyncio.run() to run it
-# it is now inside of an event loop
-result = asyncio.run(root())
+# asyncio.run creates an event loop and closes it when complete
+result = asyncio.run(sleeper())
 print(result)
 
 
@@ -22,7 +23,17 @@ async def fetch(client, label, seconds):
     await client.get(f"https://httpbin.org/delay/{seconds}")
     print(f"{label} done")
 
-async def main():
+
+# fetcher sequential
+async def fetcher_sequential():
+    async with httpx.AsyncClient() as client:
+        await fetch(client, "A", 3)
+        await fetch(client, "B", 1)
+        await fetch(client, "C", 2)
+
+
+# fetcher concurrent
+async def fetcher_concurrent():
     async with httpx.AsyncClient() as client:
         await asyncio.gather(
             fetch(client, "A", 3),
@@ -30,7 +41,12 @@ async def main():
             fetch(client, "C", 2),
         )
 
-print('waiting ...')
-
+print('waiting on fetcher ...')
 # program will wait for result here
-asyncio.run(main())
+asyncio.run(fetcher_concurrent())
+print('end ...')
+
+
+# two event loops running sequentially
+# to run concurrently they would need to be put in a single async function
+

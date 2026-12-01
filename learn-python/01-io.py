@@ -7,4 +7,4 @@ user = input('Enter your name: ')
 
 # output
 word1 = 'Hello '
-print(f"{word1}{user}")
+print(f"{word1}, {user}!")

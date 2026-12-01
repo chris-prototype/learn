@@ -2,9 +2,10 @@ print('*************************************************************************
 print('control')
 print('****************************************************************************************************')
 
-# use while loops when you don't know when something ends
 
-fruits = ["apple", "banana", "cherry"]
+fruits = ["apple", "banana", "cherry", "orange", "lemon"]
+
+
 for i, fruit in enumerate(fruits):
     print(i, fruit)
 
@@ -24,6 +25,11 @@ matrix = [[0,1], [2,3]]
 flat_list = [number for row in matrix for number in row]
 print(flat_list)
 
+
+
+# use while loops when you don't know when something ends
+# this is not a good example
+# python has no ++ operator
 # prints 0, 1, 2, 3
 i = 0
 while i <= 3:

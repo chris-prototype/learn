@@ -16,9 +16,9 @@ print('pop fabio: ', words.pop())
 print('back to original', words)
 
 # common methods - sort
-# use sort if you want to create a new list
+# mutates list in place and returns None
 words.sort()
-print('sort original', words)
+print('words.sort()', words)
 
 # common methods - remove
 words.remove('amelia')
@@ -33,7 +33,8 @@ squares = [x**2 for x in nums]
 # generator objects
 #
 
-# this is a generator expression; it generates squares of numbers 1 to 5
+# b.c. of parentheses this is a generator expression
+# it generates squares of numbers 1 to 5
 # 1, 4, 9, 16 
 squares = (x**2 for x in range(1, 6))
 

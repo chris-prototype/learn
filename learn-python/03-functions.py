@@ -2,7 +2,7 @@ print('*************************************************************************
 print('functions')
 print('****************************************************************************************************')
 
-# basic function definition
+# function definition
 def print_hello(text):
   print(text)
 print_hello('Hi')
@@ -11,6 +11,7 @@ print_hello('Hi')
 def print_default(greeting = 'Hello'):
   print(greeting)
 print_default()
+print_default('default override')
 
 # special attributes are enclosed by __
 def special(a = 1, b = 2):
@@ -21,10 +22,10 @@ def special(a = 1, b = 2):
     # print(special.__code__)
 special()
 
-# lambda example
-words = ["apple", "pie", "banana", "fig"]
+# sort by length
+words = ["a", "ab", "apple", "pie", "banana", "fig"]
 sorted_words = sorted(words, key=lambda s: len(s))
-print(sorted_words)  # ['pie', 'fig', 'apple', 'banana']
+print(words, sorted_words)  # ['pie', 'fig', 'apple', 'banana']
 
 # function in function
 def function1():
@@ -32,7 +33,8 @@ def function1():
   print(f(2))
 function1()
 
-# a splat argument packs mutliple positional arguments to a tuple
+# a splat argument packs mutliple positional arguments in to a tuple
+# ... means any number of items
 def github_server(*tools: str) -> tuple[str, ...]:
   return tools
 

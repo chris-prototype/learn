@@ -5,13 +5,14 @@ print('*************************************************************************
 # create
 map1 = {
     'name': 'Chris',
-    'age': 49
+    'age': 49,
+    'hair': 'brown'
 }
 
 # read - Joe
 print(map1['name'])
 
-# update or add
+# update
 map1['city'] = 'Austin'
 
 # check key - True

@@ -15,7 +15,7 @@ app = FastAPI()
 # with async, root is now a coroutine, a function that can pause itself
 async def root():
 
-    # this version requires async but a sync version is available as well
+    # this version uses async but a sync version is available as well
     # the name client is user defined and is what is handed back
     async with httpx.AsyncClient() as client:
 

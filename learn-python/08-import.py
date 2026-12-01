@@ -2,10 +2,17 @@ print('*************************************************************************
 print('import')
 print('****************************************************************************************************')
 
-import module
+# import entire file
 import orchestrator.state as state
 
-# Access a function or variable inside it
+# import single item
+from orchestrator.state import FactoryState as Foo
+
+print(Foo)
+
+
+import module
+
 result = module.add(1, 1)
 print(result)
 

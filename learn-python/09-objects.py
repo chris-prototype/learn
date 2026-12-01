@@ -16,8 +16,8 @@ print(dict1 is dict3)
 #
 
 # zip takes 2 or more iterables
-a = [1,2]
-b = ['x','y']
+a = [1, 2]
+b = ['x', 'y']
 test = zip(a,b)
 
 # output is <zip object at 0x767ef7f77d80>

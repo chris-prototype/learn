@@ -12,7 +12,8 @@ class FactoryState(TypedDict):
     ticket_id: Annotated[str, _last]
 
 
-# here is actual use of an annotation to not just check the type but also the value
+# here is actual use of an annotation to check the type and the value
+# BaseModel is required for run time validation
 class User(BaseModel):
     age: Annotated[int, Field(gt=0, le=120)]
 

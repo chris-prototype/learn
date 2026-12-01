@@ -12,6 +12,7 @@ qbit = cirq.LineQubit(0)
 circuit = cirq.Circuit(
 
   # applies the Hadamard gate to the qbit, putting it into a superposition
+  # state vector of [0.7071, 0.7071] or probability of [50% 50%]
   cirq.H(qbit),
 
   # measures qbit and and stores the result in a classical bit `q0`

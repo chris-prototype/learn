@@ -1,5 +1,5 @@
 print("****************************************************************************************************")
-print("overview")
+print("style")
 print("****************************************************************************************************")
 
 # google provides a style guide
@@ -18,7 +18,7 @@ user = input('Enter your name: ')
 
 # output
 word1 = 'Hello '
-print(f"{word1}{user}")
+print(f"{word1}, {user}!")
 
 print('****************************************************************************************************')
 print('types')
@@ -30,55 +30,61 @@ from collections.abc import Iterable
 # types - common
 #
 
+# None is the only value of type NoneType
+# When using type hints None is short for NoneType
+test:None = None
+test = 1
+
+
 # an integer - <class 'int'>
 # both are integers
 i1 = 4
 i2 = (4)
-print(type(i1))
-print(type(i2))
+print(i1, type(i1))
+print(i2, type(i2))
 
 # a float - <class 'float'>
 f = 4.0
-print(type(f))
+print(f, type(f))
 
 # a string - <class 'str'>
 s = 'test'
-print(type(s))
+print(s, type(s))
 
 # an boolean - <class 'bool'>
 b = True
-print(type(b))
+print(b, type(b))
 
 # a complex number - <class 'complex'>
 c = 1 + 2j
-print(type(c))
+print(c, type(c))
 
 #
 # types - composite
 #
 
 # a tuple - <class 'tuple'>,
-tuple1 = (4, 2)
+t1 = (4, 2)
 
-# comma is required to make this a tuple, compare to above
-tuple2 = (4, )
-print(type(tuple1))
-print(type(tuple2))
+# a comma is required to make this a tuple
+t2 = (4, )
+print(t1, type(t1))
+print(t2, type(t2))
 
 # a dynamic array - <class 'list'>
-list1 = [0]
-print(type(list1))
+l1 = [0]
+print(l1, type(l1))
 
 # a hash table - <class 'dict'>
-dict1 = {'a': 0}
-print(type(dict1))
+d1 = {'a': 0}
+print(d1, type(d1))
 
 # a set - <class 'set'>
 set1 = {1, 2, 3}
-print(type(set1))
+print(set1, type(set1))
 
 # set along with many others is a child class of Iterable
-print('Is set an iterable?', isinstance(set1, Iterable))
+print('Is a set an iterable?', isinstance(set1, Iterable))
 
 #
 # type annotations
@@ -94,7 +100,7 @@ print('*************************************************************************
 print('functions')
 print('****************************************************************************************************')
 
-# basic function definition
+# function definition
 def print_hello(text):
   print(text)
 print_hello('Hi')
@@ -103,6 +109,7 @@ print_hello('Hi')
 def print_default(greeting = 'Hello'):
   print(greeting)
 print_default()
+print_default('default override')
 
 # special attributes are enclosed by __
 def special(a = 1, b = 2):
@@ -113,10 +120,10 @@ def special(a = 1, b = 2):
     # print(special.__code__)
 special()
 
-# lambda example
-words = ["apple", "pie", "banana", "fig"]
+# sort by length
+words = ["a", "ab", "apple", "pie", "banana", "fig"]
 sorted_words = sorted(words, key=lambda s: len(s))
-print(sorted_words)  # ['pie', 'fig', 'apple', 'banana']
+print(words, sorted_words)  # ['pie', 'fig', 'apple', 'banana']
 
 # function in function
 def function1():
@@ -124,8 +131,17 @@ def function1():
   print(f(2))
 function1()
 
+# a splat argument packs mutliple positional arguments in to a tuple
+# ... means any number of items
+def github_server(*tools: str) -> tuple[str, ...]:
+  return tools
+
+github_server("tool1", "tool2", "tool3")
+
+
 # a variadic function accepts a variable number of arguments
 # positional arguments (1, 2) must come before keyword arguments {'y':4,'x':3} in the function call
+# * packs to a tuple and ** packs to a dict
 def f(*args, **kwargs):
     print(args)
     print(kwargs)
@@ -150,9 +166,9 @@ print('pop fabio: ', words.pop())
 print('back to original', words)
 
 # common methods - sort
-# use sort if you want to create a new list
+# mutates list in place and returns None
 words.sort()
-print('sort original', words)
+print('words.sort()', words)
 
 # common methods - remove
 words.remove('amelia')
@@ -167,7 +183,8 @@ squares = [x**2 for x in nums]
 # generator objects
 #
 
-# this is a generator expression; it generates squares of numbers 1 to 5
+# b.c. of parentheses this is a generator expression
+# it generates squares of numbers 1 to 5
 # 1, 4, 9, 16 
 squares = (x**2 for x in range(1, 6))
 
@@ -182,6 +199,7 @@ print(type(squares))
 # squares is an iterator object and requires compatability
 print('generator example',sum(squares))
 
+import array
 print('****************************************************************************************************')
 print('strings-excerpt')
 print('****************************************************************************************************')
@@ -192,44 +210,59 @@ import textwrap
 
 input_text = textwrap.dedent(
 """
+
+    
     Summary of changes:
     - Updated auth middleware
 
     [STUB] Skipping external webhook
     - Added unit tests for token expiry
-    - 4 empty lines below
+    - 2 empty lines below
 
 
+    - last line
 
 
 """)
 
 # taken from mvf
-def _excerpt(text: str, max_lines: int = 30) -> str:
+def _excerpt(text: str, max_lines: int = 30) -> list | str:
     # original input
-    print('INPUT: \n\n', input_text)
+    print('INPUT: \n', input_text)
 
-    # strip
-    stripped = text.strip()
-    print('STRIPPED: \n\n', stripped)
+    # strip - leading and trailing /n and space is removed
+    test = text.strip()
+    print('STRIPPED: \n', test)
 
     # create a list
-    lines = stripped.splitlines()
-    print('LINES: \n\n', lines)
+    test = test.splitlines()
+    print('LINES: \n', test)
 
     # remove stubs and ...
-    meaningful = [l for l in lines if l.strip() and not l.startswith("[STUB]")]
-    if len(meaningful) <= max_lines:
-        return "\n".join(meaningful)
-    test = "\n".join(meaningful[:max_lines]) + f"\n\n_(truncated — {len(meaningful)} lines total)_"
+    # test = [l for l in test if l.strip() and not l.startswith("[STUB]")]
+    # if len(test) <= max_lines:
+    #     return "\n".join(test)
+    # test = "\n".join(test[:max_lines]) + f"\n\n_(truncated — {len(test)} lines total)_"
+
     return test 
 
 
 output_text = _excerpt(input_text)
-print('OUTPUT: \n\n', output_text)
+
 print('****************************************************************************************************')
 print('strings')
 print('****************************************************************************************************')
+
+
+# strings can be iterated like lists; // is floor division
+def is_palindrome(x: int) -> bool:
+    s = str(x)
+    length = len(s)
+    for i in range(length // 2):
+        if s[i] != s[length - 1 - i]:
+            return False
+    return True
+
 
 # a formatted or f string
 name = 'Joe'
@@ -237,6 +270,7 @@ age = 50
 print(f'My name is {name} and I am {age} years old.')
 
 # common string methods - upper, lower, capitalize
+# strings in python are immutable
 food = 'avocado'
 print(food.upper())
 print(food.lower())
@@ -258,7 +292,10 @@ print('*************************************************************************
 print('control')
 print('****************************************************************************************************')
 
-fruits = ["apple", "banana", "cherry"]
+
+fruits = ["apple", "banana", "cherry", "orange", "lemon"]
+
+
 for i, fruit in enumerate(fruits):
     print(i, fruit)
 
@@ -278,6 +315,11 @@ matrix = [[0,1], [2,3]]
 flat_list = [number for row in matrix for number in row]
 print(flat_list)
 
+
+
+# use while loops when you don't know when something ends
+# this is not a good example
+# python has no ++ operator
 # prints 0, 1, 2, 3
 i = 0
 while i <= 3:
@@ -317,10 +359,17 @@ print('*************************************************************************
 print('import')
 print('****************************************************************************************************')
 
-import module
+# import entire file
 import orchestrator.state as state
 
-# Access a function or variable inside it
+# import single item
+from orchestrator.state import FactoryState as Foo
+
+print(Foo)
+
+
+import module
+
 result = module.add(1, 1)
 print(result)
 
@@ -348,8 +397,8 @@ print(dict1 is dict3)
 #
 
 # zip takes 2 or more iterables
-a = [1,2]
-b = ['x','y']
+a = [1, 2]
+b = ['x', 'y']
 test = zip(a,b)
 
 # output is <zip object at 0x767ef7f77d80>
@@ -517,20 +566,21 @@ if __name__ == "__main__":
 import asyncio
 import httpx
 
-# with async, root is now a coroutine, a function that can pause itself
-# after calling root() a coroutine object is returned from root()
-async def root():
+
+print('start ...')
+# with async, sleeper is now a coroutine, a function that can pause itself
+# after calling sleeper() a coroutine object is returned from sleeper()
+async def sleeper():
     # await only works inside an async function
-    # while sleeping/paused other coroutines can run
+    # while paused other coroutines can run
     await asyncio.sleep(2)
-    return {"status": 200}
+    return "sleeper complete"
 
-print('waiting ...')
 
-# program will wait for result here
+print('waiting on sleeper ...')
 # the coroutine object requires a runner; in this case asyncio.run() to run it
-# it is now inside of an event loop
-result = asyncio.run(root())
+# asyncio.run creates an event loop and closes it when complete
+result = asyncio.run(sleeper())
 print(result)
 
 
@@ -538,7 +588,17 @@ async def fetch(client, label, seconds):
     await client.get(f"https://httpbin.org/delay/{seconds}")
     print(f"{label} done")
 
-async def main():
+
+# fetcher sequential
+async def fetcher_sequential():
+    async with httpx.AsyncClient() as client:
+        await fetch(client, "A", 3)
+        await fetch(client, "B", 1)
+        await fetch(client, "C", 2)
+
+
+# fetcher concurrent
+async def fetcher_concurrent():
     async with httpx.AsyncClient() as client:
         await asyncio.gather(
             fetch(client, "A", 3),
@@ -546,10 +606,15 @@ async def main():
             fetch(client, "C", 2),
         )
 
-print('waiting ...')
-
+print('waiting on fetcher ...')
 # program will wait for result here
-asyncio.run(main())
+asyncio.run(fetcher_concurrent())
+print('end ...')
+
+
+# two event loops running sequentially
+# to run concurrently they would need to be put in a single async function
+
 
 from pathlib import Path
 import threading
@@ -596,6 +661,194 @@ def f(*args, **kwargs):
     print(kwargs)
 
 f(1, 2, x=3)
+def get_greeting():
+  return "Hello"
+
+
+# temporarily replace get_greeting with a lambda function
+# pytest looks for test_
+# monkeypatch requires no import
+def test_greeting(monkeypatch):
+  monkeypatch.setattr(__name__, "get_greeting", lambda: "Hi")
+  assert get_greeting() == "Hi"
+# python libraries
+from contextlib import asynccontextmanager
+
+# external libraries
+from fastapi import FastAPI
+from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+
+# user libraries
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with AsyncSqliteSaver.from_conn_string("factory.db") as checkpointer:
+        builder = build_graph()
+        pipeline.graph = builder.compile(checkpointer=checkpointer)
+        logger.info("Factory orchestrator started, graph compiled with SQLite checkpointer")
+        yield
+# python libraries
+from typing import TypedDict
+
+# external libraries
+from langgraph.graph import StateGraph, END
+
+
+# here we define the types for the keys of the Factory State Dictionary
+class FactoryState(TypedDict):
+    ticket_id: str
+
+
+# Node Defenitions
+async def pm_agent(state: FactoryState) -> FactoryState:
+    return state
+
+async def gate_1(state: FactoryState) -> FactoryState:
+  return state
+
+
+# StateGraph is a langgraph class and FactoryState is passed into it
+# ty give a false positive here as it expects a Factory State instance and not 
+#  a FactoryState ( Type (python focus) or Schema (langraph focus) )
+builder = StateGraph(FactoryState)
+
+
+# Nodes
+builder.add_node("pm_agent", pm_agent)
+builder.add_node("gate_1", gate_1)
+
+
+# Edges
+builder.set_entry_point("pm_agent")
+builder.add_edge("pm_agent", "gate_1")
+builder.add_edge("gate_1", END)
+
+
+# Graph
+graph = builder.compile()
+
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.environ["OPENROUTER_API_KEY"],
+)
+
+# content is required to choose the model
+# max_tokens=1 limits the response.
+res = client.chat.completions.create(
+    model="openrouter/auto",
+    messages=[{"role": "user", "content": "hi"}],
+    max_tokens=1,
+)
+
+# do not run on import
+if __name__ == "__main__":
+u = res.usage
+print("Model:", res.model)
+print("In:   ", u.prompt_tokens)
+print("Out:  ", u.completion_tokens)
+print("Total:", u.total_tokens)
+print("Reply:", res.choices[0].message.content)
+
+import os, asyncio
+from openai import AsyncOpenAI
+from agents import Agent, Runner, OpenAIChatCompletionsModel, set_tracing_disabled
+from agents.mcp import MCPServerStreamableHttp, MCPServerStreamableHttpParams
+
+set_tracing_disabled(True)
+
+client = AsyncOpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.environ["OPENROUTER_API_KEY"],
+)
+
+GITHUB_PARAMS: MCPServerStreamableHttpParams = {
+    "url": "https://api.githubcopilot.com/mcp/",
+    "headers": {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"},
+}
+
+# cost 28K tokens b.c. of mcp_servers=[github]
+async def main():
+    async with MCPServerStreamableHttp(params=GITHUB_PARAMS) as github:
+        agent = Agent(
+            name="gh",
+            model=OpenAIChatCompletionsModel(model="openai/gpt-6-luna", openai_client=client),
+            mcp_servers=[github],
+        )
+        res = await Runner.run(agent, "List my 5 most recently updated repos")
+        print(res.final_output)
+
+asyncio.run(main())
+import os
+import asyncio
+from openai import AsyncOpenAI
+from agents import (
+    Agent,
+    Runner,
+    OpenAIChatCompletionsModel,
+    set_tracing_disabled,
+)
+from agents.mcp import (
+    MCPServerStreamableHttp,
+    MCPServerStreamableHttpParams,
+    create_static_tool_filter,
+)
+
+set_tracing_disabled(True)  # avoids tracing errors when not using an OpenAI key
+
+client = AsyncOpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.environ["OPENROUTER_API_KEY"],
+)
+
+GITHUB_PARAMS: MCPServerStreamableHttpParams = {
+    "url": "https://api.githubcopilot.com/mcp/",
+    "headers": {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"},
+}
+
+
+def github_server(*tools: str) -> MCPServerStreamableHttp:
+    return MCPServerStreamableHttp(
+        name="github",
+        params=GITHUB_PARAMS,
+        tool_filter=create_static_tool_filter(allowed_tool_names=list(tools)),
+    )
+
+
+async def main():
+    async with github_server("create_repository") as github:
+        agent = Agent(
+            name="gh",
+            model=OpenAIChatCompletionsModel(
+                model="openai/gpt-6-luna", openai_client=client
+            ),
+            mcp_servers=[github],
+        )
+        res = await Runner.run(agent, "Create a private repo named test-repo")
+        print(res.final_output)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+
+# Created the private repository: https://github.com/chris-prototype/test-repo
+import os, asyncio
+from agents.mcp import MCPServerStreamableHttp, MCPServerStreamableHttpParams
+
+GITHUB_PARAMS: MCPServerStreamableHttpParams = {
+    "url": "https://api.githubcopilot.com/mcp/",
+    "headers": {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"},
+}
+
+async def list_github_tools():
+    async with MCPServerStreamableHttp(params=GITHUB_PARAMS) as github:
+        for t in await github.list_github_tools():
+            print(t.name)
+
+asyncio.run(list_github_tools())
 print('****************************************************************************************************')
 print('hashmap')
 print('****************************************************************************************************')
@@ -603,13 +856,14 @@ print('*************************************************************************
 # create
 map1 = {
     'name': 'Chris',
-    'age': 49
+    'age': 49,
+    'hair': 'brown'
 }
 
 # read - Joe
 print(map1['name'])
 
-# update or add
+# update
 map1['city'] = 'Austin'
 
 # check key - True
@@ -625,25 +879,33 @@ print('*************************************************************************
 
 import time
 
+# Timer is a custom context manager class
 class Timer:
     def __init__(self, name="default name"):
         self.name = name
         self.elapsed = 0.0
 
     def __enter__(self):
-        print(f"[{self.name}] - enter - started...")
         self.start = time.perf_counter()
+        print(f"[{self.name} , {self.start}] - __enter__ ")
         return self 
 
     def __exit__(self, *args):
-        self.elapsed = time.perf_counter() - self.start
-        print(f"[{self.name}] - exit - finished in {self.elapsed:.4f} seconds")
+        self.end = time.perf_counter()
+        self.elapsed =  self.end - self.start
+        print(f"[{self.name}, {self.end}] - __exit__ ")
 
-with Timer("specific name") as timer:
-    time.sleep(1)
-    print(f"-> check: {time.perf_counter() - timer.start:.2f}s elapsed")
 
-print(f"total time recorded by object: {timer.elapsed:.4f}s")
+# only functions, classes, and comprehensions create new scope
+# timer is available outside of this block and is an instance of Timer
+# note that with wraps a block of code while @ wraps a function so that it is used every funcion call
+with Timer("I am name") as timer:
+    # print(f"-> timer.start: {timer.start}")
+    time.sleep(2)
+    #print(f"-> timer.start: {timer.start}")
+
+
+# print(f"timer.end: {timer.end}")
 
 print('****************************************************************************************************')
 print('decorator')
@@ -667,9 +929,11 @@ print('files')
 print('****************************************************************************************************')
 
 import os
+
 output_file = 'combined.py'
-file_count = 1
+
 with open(output_file, 'w', encoding='utf-8') as outfile:
+    file_count = 1
     for filename in sorted(os.listdir(".")):
         if os.path.isfile(filename) and filename.endswith('.py') and  filename != output_file:
             with open(filename, 'r', encoding='utf-8') as current_file:

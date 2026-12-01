@@ -3,15 +3,13 @@ print('strings')
 print('****************************************************************************************************')
 
 
-# strings can be iterated like lists
-  def is_palindrome(x: int) -> bool:
+# strings can be iterated like lists; // is floor division
+def is_palindrome(x: int) -> bool:
     s = str(x)
     length = len(s)
-  
     for i in range(length // 2):
         if s[i] != s[length - 1 - i]:
             return False
-  
     return True
 
 
@@ -21,6 +19,7 @@ age = 50
 print(f'My name is {name} and I am {age} years old.')
 
 # common string methods - upper, lower, capitalize
+# strings in python are immutable
 food = 'avocado'
 print(food.upper())
 print(food.lower())

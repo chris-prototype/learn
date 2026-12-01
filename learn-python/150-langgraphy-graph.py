@@ -4,10 +4,12 @@ from typing import TypedDict
 # external libraries
 from langgraph.graph import StateGraph, END
 
-
-# here we define the types for the keys of the Factory State Dictionary
+# here we define the types for the keys of the FactoryState passed into StateGraph
 class FactoryState(TypedDict):
     ticket_id: str
+
+# StateGraph is a langgraph class and FactoryState is passed into it
+builder = StateGraph(FactoryState)
 
 
 # Node Defenitions
@@ -16,12 +18,6 @@ async def pm_agent(state: FactoryState) -> FactoryState:
 
 async def gate_1(state: FactoryState) -> FactoryState:
   return state
-
-
-# StateGraph is a langgraph class and FactoryState is passed into it
-# ty give a false positive here as it expects a Factory State instance and not 
-#  a FactoryState ( Type (python focus) or Schema (langraph focus) )
-builder = StateGraph(FactoryState)
 
 
 # Nodes

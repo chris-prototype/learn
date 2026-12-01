@@ -16,9 +16,10 @@ res = client.chat.completions.create(
 
 # do not run on import
 if __name__ == "__main__":
-u = res.usage
-print("Model:", res.model)
-print("In:   ", u.prompt_tokens)
-print("Out:  ", u.completion_tokens)
-print("Total:", u.total_tokens)
-print("Reply:", res.choices[0].message.content)
+    u = res.usage
+    if u:
+        print("Model:", res.model)
+        print("In:   ", u.prompt_tokens)
+        print("Out:  ", u.completion_tokens)
+        print("Total:", u.total_tokens)
+        print("Reply:", res.choices[0].message.content)
