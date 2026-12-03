@@ -1,12 +1,12 @@
 #include <stdio.h>
 
 // return the argument
-int echoInt(a) {
+int echoInt(int a) {
   return a;
 }
 
 // simple sum function
-int sum(a, b) {
+int sum(int a, int b) {
   return a + b;
 }
 
