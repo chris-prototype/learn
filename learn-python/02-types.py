@@ -56,7 +56,7 @@ print('Is a set an iterable?', isinstance(set1, Iterable))
 
 # type annotations
 
-# type annotaions - colloquially referred to as type hints
+# type annotations - colloquially referred to as type hints
 def add(a: int, b: int) -> int:
     return a + b
 result: int = add(2, 3)
