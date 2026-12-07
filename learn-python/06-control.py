@@ -16,12 +16,11 @@ while i <= 3:
     print(i) # prints 0, 1, 2, 3
     i += 1
 
-# prints Positive
-x = 10
-if x > 0:
-    print('Positive')
-elif x == 0:
-    print('Zero')
+score = 99
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
 else:
-    print('Negative')
+    print("C or below")
 
