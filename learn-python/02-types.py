@@ -10,7 +10,7 @@ from collections.abc import Iterable
 
 # None is the only value of type NoneType; when using type hints None is short for NoneType
 test:None = None
-test = 1
+test = None
 
 # integer - <class 'int'>; not a fixed size, but as large as memory (RAM) allows
 i1 = 4
