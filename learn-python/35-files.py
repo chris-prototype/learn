@@ -4,7 +4,7 @@ print('*************************************************************************
 
 import os
 
-output_file = 'combined.py'
+output_file = '_generated-combined.py'
 
 with open(output_file, 'w', encoding='utf-8') as outfile:
     file_count = 1
