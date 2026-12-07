@@ -1,12 +1,9 @@
 print('****************************************************************************************************')
 print('types')
-print('****************************************************************************************************')
 
 from collections.abc import Iterable
 
-#
 # types - common
-#
 
 # None is the only value of type NoneType; when using type hints None is short for NoneType
 test:None = None
@@ -34,9 +31,7 @@ print(b, type(b))
 c = 1 + 2j
 print(c, type(c))
 
-#
 # types - composite
-#
 
 # tuple - <class 'tuple'>; great for returning heterogeneous items
 t1 = (4, 2)
@@ -59,9 +54,7 @@ print(set1, type(set1))
 # set is a child class of Iterable
 print('Is a set an iterable?', isinstance(set1, Iterable))
 
-#
 # type annotations
-#
 
 # type annotaions - colloquially referred to as type hints
 def add(a: int, b: int) -> int:
