@@ -6,7 +6,7 @@ import threading
 import time
 
 _write_lock = threading.Lock()
-FILE_PATH = Path("threads.txt")
+FILE_PATH = Path("_generated-threads.txt")
 
 def append_line(line: str) -> None:
 
