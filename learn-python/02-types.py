@@ -12,13 +12,13 @@ from collections.abc import Iterable
 test:None = None
 test = 1
 
-# integer - <class 'int'>; both examples are integers
+# integer - <class 'int'>; not a fixed size, but as large as memory (RAM) allows
 i1 = 4
 i2 = (4)
 print(i1, type(i1))
 print(i2, type(i2))
 
-# float - <class 'float'>; 64 bits ( 1 sign bit, 11 exponent bits, 52 signicand bits)
+# float - <class 'float'>; IEEE 754 binary - 64 bits ( 1 sign bit, 11 exponent bits, 52 significand bits)
 f = 4.0
 print(f, type(f))
 
