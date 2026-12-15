@@ -6,16 +6,17 @@ client = OpenAI(
     api_key=os.environ["OPENROUTER_API_KEY"],
 )
 
-# content is required to choose the model
-# max_tokens=1 limits the response.
-res = client.chat.completions.create(
-    model="openrouter/auto",
-    messages=[{"role": "user", "content": "hi"}],
-    max_tokens=1,
-)
 
 # do not run on import
 if __name__ == "__main__":
+    
+    # content is required to choose the model; max_tokens=1 limits the response.
+    res = client.chat.completions.create(
+        model="openrouter/auto",
+        messages=[{"role": "user", "content": "hi"}],
+        max_tokens=1,
+    )
+
     u = res.usage
     if u:
         print("Model:", res.model)
