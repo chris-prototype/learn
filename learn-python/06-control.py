@@ -4,8 +4,8 @@ print('*************************************************************************
 
 fruits = ["apple", "banana", "cherry", "orange", "lemon"]
 
-for fruit in fruite:
-  print(fruite)
+for fruit in fruits:
+  print(fruit)
     
 for i, fruit in enumerate(fruits):
     print(i, fruit)
