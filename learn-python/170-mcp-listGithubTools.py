@@ -8,6 +8,8 @@ GITHUB_PARAMS: MCPServerStreamableHttpParams = {
 
 async def list_github_tools():
     async with MCPServerStreamableHttp(params=GITHUB_PARAMS) as github:
+
+        # compare to list_tools
         for t in await github.list_github_tools():
             print(t.name)
 
