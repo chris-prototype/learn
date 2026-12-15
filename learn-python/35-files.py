@@ -7,7 +7,7 @@ import os
 output_file = '_generated-combined.py'
 
 with open(output_file, 'w', encoding='utf-8') as outfile:
-    file_count = 1
+    file_count = 0
     for filename in sorted(os.listdir(".")):
         if os.path.isfile(filename) and filename.endswith('.py') and  filename != output_file:
             with open(filename, 'r', encoding='utf-8') as current_file:
