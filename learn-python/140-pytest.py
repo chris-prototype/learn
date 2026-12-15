@@ -13,4 +13,4 @@ def test_greeting(monkeypatch):
 
   # replacement is scoped to this function
   monkeypatch.setattr(__name__, "get_greeting", another_greeting)
-  assert get_greeting() == "Hi"
+  assert get_greeting() == "Howdy Ho"
