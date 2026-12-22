@@ -61,3 +61,8 @@ def add(a: int, b: int) -> int:
     return a + b
 result: int = add(2, 3)
 print(result)
+
+# falsy values
+
+proof = bool(False) or bool(None) or bool(0) or bool("") or bool([])
+print(proof)
